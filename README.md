@@ -20,7 +20,7 @@ It provides live service status, response-time charts, uptime percentages, check
 
 ### 3. CSV Export
 
-![CSV Export](docs/csv.wpng)
+![CSV Export](docs/csv.png)
 
 ### 4. Server Down
 
