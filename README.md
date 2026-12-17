@@ -1,4 +1,4 @@
-# PulseWatch – Uptime and Incident Monitor (MERN)
+# PulseWatch - Uptime and Incident Monitor (MERN)
 
 PulseWatch is a full-stack uptime and incident monitoring application built using the MERN stack. It monitors websites and APIs on a schedule, records every response, and automatically creates an **incident** when a service remains unavailable.
 
@@ -10,7 +10,25 @@ It provides live service status, response-time charts, uptime percentages, check
 
 ## Screenshots
 
-\<table>   \<tr>     \<td align="center">\<b>Dashboard\</b>\</td>     \<td align="center">\<b>Monitor Details\</b>\</td>   \</tr>   \<tr>     \<td>\<img src="docs/dashboard.png" alt="PulseWatch Dashboard" width="100%">\</td>     \<td>\<img src="docs/detail.png" alt="Monitor Details" width="100%">\</td>   \</tr>   \<tr>     \<td align="center">\<b>CSV Export\</b>\</td>     \<td align="center">\<b>Error Alert\</b>\</td>   \</tr>   \<tr>     \<td>\<img src="docs/csv.png" alt="CSV Export" width="100%">\</td>     \<td>\<img src="docs/alert.png" alt="Error Alert" width="100%">\</td>   \</tr>   \<tr>     \<td align="center" colspan="2">\<b>Server Down and Incident Detection\</b>\</td>   \</tr>   \<tr>     \<td colspan="2" align="center">\<img src="docs/server_down.png" alt="Server Down" width="80%">\</td>   \</tr> \</table>
+### 1. Dashboard
+
+![PulseWatch Dashboard](docs/dashboard.webp)
+
+### 2. Monitor Details
+
+![Monitor Details](docs/detail.webp)
+
+### 3. CSV Export
+
+![CSV Export](docs/csv.webp)
+
+### 4. Server Down
+
+![Server Down](docs/server_down.webp)
+
+### 5. Error Alert
+
+![Error Alert](docs/alert.webp)
 
 ---
 
@@ -31,52 +49,52 @@ It provides live service status, response-time charts, uptime percentages, check
 
 ## Tech Stack
 
-| Technology         | Purpose                             |
-| ------------------ | ----------------------------------- |
-| MongoDB            | Database                            |
-| Mongoose           | MongoDB object modelling            |
-| Express.js         | Backend REST API                    |
-| React 18           | Frontend user interface             |
-| Vite               | Frontend development and build tool |
-| Node.js            | Backend runtime                     |
-| JWT                | Authentication                      |
-| bcryptjs           | Password hashing                    |
-| Zod                | Request validation                  |
-| Helmet             | HTTP security headers               |
-| express-rate-limit | API rate limiting                   |
-| Axios              | HTTP requests                       |
-| React Router       | Frontend routing                    |
-| Recharts           | Charts and data visualization       |
-| Jest               | Backend testing                     |
-| Supertest          | API testing                         |
+| Technology | Purpose |
+|---|---|
+| MongoDB | Database |
+| Mongoose | MongoDB object modelling |
+| Express.js | Backend REST API |
+| React 18 | Frontend user interface |
+| Vite | Frontend development and build tool |
+| Node.js | Backend runtime |
+| JWT | Authentication |
+| bcryptjs | Password hashing |
+| Zod | Request validation |
+| Helmet | HTTP security headers |
+| express-rate-limit | API rate limiting |
+| Axios | HTTP requests |
+| React Router | Frontend routing |
+| Recharts | Charts and data visualization |
+| Jest | Backend testing |
+| Supertest | API testing |
 
 ---
 
 ## Architecture
 
 ```text
-                  React (Vite)
-                       |
-                       | Axios API Requests
-                       |
-                       v
+                 React (Vite)
+                      |
+                      | Axios API Requests
+                      |
+                      v
                 Express REST API
-                       |
-                       | Mongoose
-                       |
-                       v
-                    MongoDB
-                       ^
-                       |
-               Scheduler (Every 5s)
-                       |
-                       v
-                    Checker
-                       |
-                +------+------+ 
-                |      |      |
-                v      v      v
-              Check  Monitor Incident
+                      |
+                      | Mongoose
+                      |
+                      v
+                   MongoDB
+                      ^
+                      |
+              Scheduler (Every 5s)
+                      |
+                      v
+                   Checker
+                      |
+              +-------+-------+
+              |       |       |
+              v       v       v
+            Check  Monitor  Incident
 ```
 
 ### Main Database Collections
@@ -131,7 +149,6 @@ pulsewatch/
 │   ├── alert.png
 │   └── server_down.png
 │
-├── .gitignore
 └── README.md
 ```
 
@@ -148,8 +165,8 @@ pulsewatch/
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Prashant3232/PulseWatch.git
-cd PulseWatch
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd pulsewatch
 ```
 
 ### 2. Backend Setup
@@ -253,20 +270,20 @@ Protected endpoints require JWT authentication using:
 Authorization: Bearer <token>
 ```
 
-| Method | Endpoint                   | Description                                            |
-| ------ | -------------------------- | ------------------------------------------------------ |
-| POST   | `/api/auth/register`       | Register a new user                                    |
-| POST   | `/api/auth/login`          | Authenticate user                                      |
-| GET    | `/api/auth/me`             | Get current user                                       |
-| GET    | `/api/monitors`            | List monitors with search, filters, and pagination     |
-| POST   | `/api/monitors`            | Create a monitor                                       |
-| GET    | `/api/monitors/:id`        | Get monitor details, statistics, checks, and incidents |
-| PUT    | `/api/monitors/:id`        | Update a monitor                                       |
-| PATCH  | `/api/monitors/:id/pause`  | Pause or resume a monitor                              |
-| POST   | `/api/monitors/:id/check`  | Run a health check immediately                         |
-| GET    | `/api/monitors/:id/export` | Export the latest 100 checks as CSV                    |
-| DELETE | `/api/monitors/:id`        | Delete a monitor                                       |
-| GET    | `/api/dashboard/summary`   | Get dashboard statistics                               |
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate user |
+| GET | `/api/auth/me` | Get current user |
+| GET | `/api/monitors` | List monitors with search, filters, and pagination |
+| POST | `/api/monitors` | Create a monitor |
+| GET | `/api/monitors/:id` | Get monitor details, statistics, checks, and incidents |
+| PUT | `/api/monitors/:id` | Update a monitor |
+| PATCH | `/api/monitors/:id/pause` | Pause or resume a monitor |
+| POST | `/api/monitors/:id/check` | Run a health check immediately |
+| GET | `/api/monitors/:id/export` | Export the latest 100 checks as CSV |
+| DELETE | `/api/monitors/:id` | Delete a monitor |
+| GET | `/api/dashboard/summary` | Get dashboard statistics |
 
 ---
 
@@ -309,13 +326,13 @@ I used Code0 during the development of PulseWatch to understand the existing cod
 
 I reviewed the generated code and personally tested the implemented functionality to understand how the application works.
 
-| # | Activity                                        | What I asked Code0                                                                                                                                                                | How Code0 helped                                                                                                                        | What I verified myself                                                                                                                              | Outcome                                                                                    |
-| - | ----------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| 1 | Application Architecture and Code Understanding | Explain the MERN architecture, scheduler, monitor checking process, failure threshold, and incident lifecycle.                                                                    | Explained the frontend, backend, database models, scheduler flow, and monitor status transitions.                                       | Reviewed the project structure and traced the health-check and incident flow in the source code.                                                    | Understood the application architecture and how its components work together.              |
-| 2 | Backend API and Frontend CSV Export             | Implement `GET /api/monitors/:id/export` to return the latest 100 checks as CSV with authentication, ownership checks, and a Jest test. Also add CSV download to monitor details. | Helped implement the authenticated backend endpoint, CSV generation, ownership validation, Jest test, and frontend CSV download button. | Tested the endpoint, downloaded the CSV from the monitor details page, and inspected the exported records.                                          | Successfully implemented and tested monitor check CSV export.                              |
-| 3 | Debugging and Behaviour Investigation           | Investigate invalid monitor input, why one failed check does not immediately mark a monitor Down, incident creation and recovery, and CSV record counts.                          | Explained validation behaviour, the two-consecutive-failure threshold, incident lifecycle, and check-history retention.                 | Tested invalid input using Postman, stopped and restarted the local test server, observed status changes, and inspected exported CSV records.       | Verified and understood validation, outage detection, recovery, and CSV history behaviour. |
-| 4 | Error Handling and Refactoring                  | Investigate CSV download error handling and improve how frontend errors are displayed.                                                                                            | Explained Axios blob-response error handling and helped improve the frontend error-handling flow.                                       | Reviewed the changes, tested download error behaviour, ran the frontend build, and reran backend tests.                                             | Improved frontend error handling and verified the application build and backend tests.     |
-| 5 | Testing and Final Project Verification          | Review the completed functionality and help verify backend tests, frontend build, CSV export, and outage-to-recovery behaviour.                                                   | Helped investigate test results, identify expected application behaviour, and verify the completed features.                            | Ran `npm test`, confirmed all 22 backend tests passed across 3 suites, built the frontend, and tested monitor downtime, recovery, and CSV download. | Completed final functional verification of PulseWatch.                                     |
+| # | Activity | What I asked Code0 | How Code0 helped | What I verified myself | Outcome |
+|---|---|---|---|---|---|
+| 1 | Application Architecture and Code Understanding | Explain the MERN architecture, scheduler, monitor checking process, failure threshold, and incident lifecycle. | Explained the frontend, backend, database models, scheduler flow, and monitor status transitions. | Reviewed the project structure and traced the health-check and incident flow in the source code. | Understood the complete application architecture and how its components work together. |
+| 2 | Backend API and Frontend CSV Export | Complete the CSV export feature through tasks including Add CSV download to monitor details, Monitor check CSV export, Export monitor checks as CSV, and implementing `GET /api/monitors/:id/export` to return the latest 100 checks as CSV with authentication, ownership checks, and a Jest test in `server/tests/monitors.test.js`. | Helped implement the authenticated backend endpoint, CSV generation, ownership validation, Jest test, and frontend CSV download button. | Tested the endpoint, downloaded the CSV from the monitor details page, and inspected the exported records. | Successfully implemented and tested monitor check CSV export. |
+| 3 | Debugging and Behaviour Investigation | Investigate invalid monitor input, why one failed check does not immediately mark a monitor Down, incident creation and recovery, and CSV record counts. | Explained validation behaviour, the two-consecutive-failure threshold, incident lifecycle, and check-history retention. | Tested invalid input using Postman, stopped and restarted the local test server, observed status changes, and inspected exported CSV records. | Verified and understood validation, outage detection, recovery, and CSV history behaviour. |
+| 4 | Error Handling and Refactoring | Investigate CSV download error handling and improve how frontend errors are displayed. | Helped explain Axios blob-response error handling and improve the frontend error-handling flow. | Reviewed the changes, tested download error behaviour, ran the frontend build, and reran backend tests. | Improved frontend error handling and verified the application build and backend tests. |
+| 5 | Testing and Final Project Verification | Review the completed functionality and help verify backend tests, frontend build, CSV export, and outage-to-recovery behaviour. | Helped investigate test results, identify expected application behaviour, and verify the completed features. | Ran `npm test`, confirmed all 22 backend tests passed across 3 suites, built the frontend, and tested monitor downtime, recovery, and CSV download. | Completed final functional verification of PulseWatch. |
 
 ### Learning Outcomes
 
@@ -335,7 +352,7 @@ Through these activities, I gained practical experience in:
 
 ## Project Demo
 
-**Demo Video:** [Watch PulseWatch Demo](https://drive.google.com/file/d/1EMRYxuzc82JavD6kT--HElSoXYXtV1Su/view?usp=sharing)
+**Demo Video:** https://drive.google.com/file/d/1EMRYxuzc82JavD6kT--HElSoXYXtV1Su/view?usp=sharing
 
 The demonstration covers:
 
@@ -352,8 +369,6 @@ The demonstration covers:
 
 **Name:** Prashant
 
-**Project:** PulseWatch – Uptime and Incident Monitor
+**Project:** PulseWatch - Uptime and Incident Monitor
 
 **Technology:** MERN Stack
-
-**GitHub:** [Prashant3232](https://github.com/Prashant3232)
