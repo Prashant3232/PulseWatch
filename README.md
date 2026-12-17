@@ -73,28 +73,28 @@ It provides live service status, response-time charts, uptime percentages, check
 ## Architecture
 
 ```text
-                 React (Vite)
-                      |
-                      | Axios API Requests
-                      |
-                      v
-                Express REST API
-                      |
-                      | Mongoose
-                      |
-                      v
-                   MongoDB
-                      ^
-                      |
-              Scheduler (Every 5s)
-                      |
-                      v
-                   Checker
-                      |
-              +-------+-------+
-              |       |       |
-              v       v       v
-            Check  Monitor  Incident
+              React (Vite)
+                   |
+             Axios API Requests
+                   |
+                   v
+             Express REST API
+                   |
+                Mongoose
+                   |
+                   v
+                 MongoDB
+                   ^
+                   |
+           Scheduler (Every 5s)
+                   |
+                   v
+                Checker
+                   |
+           +-------+-------+
+           |       |       |
+           v       v       v
+         Check  Monitor  Incident
 ```
 
 ### Main Database Collections
@@ -165,8 +165,8 @@ pulsewatch/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-cd pulsewatch
+git clone https://github.com/Prashant3232/PulseWatch.git
+cd PulseWatch
 ```
 
 ### 2. Backend Setup
@@ -352,7 +352,9 @@ Through these activities, I gained practical experience in:
 
 ## Project Demo
 
-**Demo Video:** https://drive.google.com/file/d/1EMRYxuzc82JavD6kT--HElSoXYXtV1Su/view?usp=sharing
+**Demo Video:**
+
+https://drive.google.com/file/d/1EMRYxuzc82JavD6kT--HElSoXYXtV1Su/view?usp=sharing
 
 The demonstration covers:
 
