@@ -184,6 +184,7 @@ MONGO_URI=your_mongodb_connection_string
 JWT_SECRET=your_secure_random_secret
 CLIENT_URL=http://localhost:5173
 ALLOW_PRIVATE_TARGETS=false
+FAILURE_THRESHOLD=2
 ```
 
 Start the backend:
@@ -215,7 +216,7 @@ Frontend runs at:
 To demonstrate downtime detection using a local test server:
 
 1. Temporarily set `ALLOW_PRIVATE_TARGETS=true` in `server/.env`.
-2. Start a local HTTP server on port 8080.
+2. Start a local HTTP server on port 8080 (for example `npx http-server -p 8080`).
 3. Add `http://localhost:8080` as a monitor.
 4. Stop the local server to simulate an outage.
 5. Wait for two consecutive failed checks.
@@ -322,30 +323,30 @@ The exported CSV can be opened using Microsoft Excel or other spreadsheet applic
 
 ## AI Development Experience (Code0)
 
-I used Code0 during the development of PulseWatch to understand the existing codebase, implement new features, investigate application behaviour, and improve error handling.
+The initial codebase was AI-assisted. I used Code0 to understand it, extend it with a CSV export feature, investigate its behaviour and improve error handling.
 
-I reviewed the generated code and personally tested the implemented functionality to understand how the application works.
+I reviewed the generated code and tested the functionality myself so that I can explain how it works.
 
 | # | Activity | What I asked Code0 | How Code0 helped | What I verified myself | Outcome |
 |---|---|---|---|---|---|
-| 1 | Application Architecture and Code Understanding | Explain the MERN architecture, scheduler, monitor checking process, failure threshold, and incident lifecycle. | Explained the frontend, backend, database models, scheduler flow, and monitor status transitions. | Reviewed the project structure and traced the health-check and incident flow in the source code. | Understood the complete application architecture and how its components work together. |
-| 2 | Backend API and Frontend CSV Export | Complete the CSV export feature through tasks including Add CSV download to monitor details, Monitor check CSV export, Export monitor checks as CSV, and implementing `GET /api/monitors/:id/export` to return the latest 100 checks as CSV with authentication, ownership checks, and a Jest test in `server/tests/monitors.test.js`. | Helped implement the authenticated backend endpoint, CSV generation, ownership validation, Jest test, and frontend CSV download button. | Tested the endpoint, downloaded the CSV from the monitor details page, and inspected the exported records. | Successfully implemented and tested monitor check CSV export. |
-| 3 | Debugging and Behaviour Investigation | Investigate invalid monitor input, why one failed check does not immediately mark a monitor Down, incident creation and recovery, and CSV record counts. | Explained validation behaviour, the two-consecutive-failure threshold, incident lifecycle, and check-history retention. | Tested invalid input using Postman, stopped and restarted the local test server, observed status changes, and inspected exported CSV records. | Verified and understood validation, outage detection, recovery, and CSV history behaviour. |
-| 4 | Error Handling and Refactoring | Investigate CSV download error handling and improve how frontend errors are displayed. | Helped explain Axios blob-response error handling and improve the frontend error-handling flow. | Reviewed the changes, tested download error behaviour, ran the frontend build, and reran backend tests. | Improved frontend error handling and verified the application build and backend tests. |
-| 5 | Testing and Final Project Verification | Review the completed functionality and help verify backend tests, frontend build, CSV export, and outage-to-recovery behaviour. | Helped investigate test results, identify expected application behaviour, and verify the completed features. | Ran `npm test`, confirmed all 22 backend tests passed across 3 suites, built the frontend, and tested monitor downtime, recovery, and CSV download. | Completed final functional verification of PulseWatch. |
+| 1 | Application Architecture and Code Understanding | Explain the MERN architecture, scheduler, monitor checking process, failure threshold, and incident lifecycle. | Explained the frontend, backend, database models, scheduler flow, and monitor status transitions. | Reviewed the project structure and traced the health-check and incident flow in the source code (`scheduler.js`, `checker.js`). | Understood the application architecture and how its components work together. |
+| 2 | Backend API and Frontend CSV Export | Add `GET /api/monitors/:id/export` (latest 100 checks, authentication, ownership check) with a Jest test, and a Download CSV button on the monitor details page. | Implemented the authenticated endpoint, CSV generation, ownership validation, the Jest test, and the frontend download button. | Ran the tests, downloaded the CSV from the monitor details page, and inspected the exported records. | CSV export implemented and tested. |
+| 3 | Debugging and Behaviour Investigation | Investigate invalid monitor input, why one failed check does not immediately mark a monitor Down, incident creation and recovery, and why a CSV had fewer rows than expected. | Explained validation behaviour, the two-consecutive-failure threshold, the incident lifecycle, and check-history retention. | Sent an invalid monitor to `POST /api/monitors` using Postman and checked the validation response. Ran a local test server on port 8080, added it as a monitor, stopped and restarted it, and observed the Down status, the incident and the recovery (28m 43s, matching the server log). Re-downloaded the CSV later (53 rows, then 87, then the full 100). | Confirmed these were expected behaviours, not bugs. |
+| 4 | Error Handling and Refactoring | Investigate why a failed CSV download only shows a generic error, and improve how frontend errors are displayed. | Explained how the Axios blob response hides the server's error message and improved the frontend error handling. | Reviewed the changes, tested the failed-download alert with the API stopped, ran the frontend build, and reran the backend tests. | Improved the frontend error handling for failed exports. |
+| 5 | Testing and Final Project Verification | Review the completed functionality and which results are expected for the backend tests and the outage-to-recovery flow. | Summarised the test results and which behaviour was expected. | Ran `npm test` (22 tests passed across 3 suites), ran the frontend production build, and tested monitor downtime, recovery, and CSV download myself. | Final functional check of PulseWatch completed. |
 
 ### Learning Outcomes
 
 Through these activities, I gained practical experience in:
 
 - Understanding an existing MERN application.
-- Developing and testing REST APIs.
+- Reviewing, testing and extending REST APIs.
 - Implementing authenticated features.
 - Working with MongoDB and Mongoose.
 - Debugging backend and frontend issues.
 - Handling application errors.
-- Testing APIs using Postman.
-- Writing and running automated tests using Jest and Supertest.
+- Testing APIs using Postman and a local test server.
+- Running and extending automated tests using Jest and Supertest.
 - Understanding real-world uptime monitoring and incident management.
 
 ---
