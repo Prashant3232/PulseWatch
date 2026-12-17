@@ -12,23 +12,23 @@ It provides live service status, response-time charts, uptime percentages, check
 
 ### 1. Dashboard
 
-![PulseWatch Dashboard](docs/dashboard.webp)
+![PulseWatch Dashboard](docs/dashboard.png)
 
 ### 2. Monitor Details
 
-![Monitor Details](docs/detail.webp)
+![Monitor Details](docs/detail.png)
 
 ### 3. CSV Export
 
-![CSV Export](docs/csv.webp)
+![CSV Export](docs/csv.wpng)
 
 ### 4. Server Down
 
-![Server Down](docs/server_down.webp)
+![Server Down](docs/server_down.png)
 
 ### 5. Error Alert
 
-![Error Alert](docs/alert.webp)
+![Error Alert](docs/alert.png)
 
 ---
 
